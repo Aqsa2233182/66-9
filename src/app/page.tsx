@@ -1,103 +1,154 @@
-import Image from "next/image";
+"use client";
+import { useEffect, useState } from "react";
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const [mouseX, setMouseX] = useState(0);
+  const [mouseY, setMouseY] = useState(0);
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  const handleMouseMove = (e: MouseEvent) => {
+    setMouseX(e.clientX);
+    setMouseY(e.clientY);
+  };
+
+  useEffect(() => {
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, []);
+
+  return (
+    <section className="relative overflow-hidden">
+
+      {/* Cursor-following Neon Particle Trails */}
+      <div
+        className="pointer-events-none absolute w-6 h-6 bg-cyan-400 rounded-full blur-xl animate-pulse"
+        style={{ left: mouseX - 12, top: mouseY - 12 }}
+      />
+      <div
+        className="pointer-events-none absolute w-4 h-4 bg-pink-400 rounded-full blur-lg animate-pulse"
+        style={{ left: mouseX - 8, top: mouseY - 8 }}
+      />
+
+      {/* Floating Neon Lines Background */}
+      {Array.from({ length: 10 }).map((_, i) => (
+        <div
+          key={i}
+          className="absolute h-0.5 w-64 bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-400 opacity-30 animate-pulse"
+          style={{
+            top: `${Math.random() * 100}%`,
+            left: `${Math.random() * 100}%`,
+            transform: `rotate(${Math.random() * 360}deg)`,
+            animationDuration: `${5 + Math.random() * 10}s`,
+          }}
+        />
+      ))}
+
+      {/* Cosmic Particles */}
+      <div className="absolute inset-0 -z-10">
+        {Array.from({ length: 120 }).map((_, i) => (
+          <div
+            key={i}
+            className="absolute w-1.5 h-1.5 bg-white rounded-full animate-pulse"
+            style={{
+              top: `${Math.random() * 100}%`,
+              left: `${Math.random() * 100}%`,
+              animationDuration: `${1 + Math.random() * 3}s`,
+            }}
+          />
+        ))}
+      </div>
+
+      {/* Hero Section */}
+      <div className="relative">
+        <img
+          src="raza.jpg"
+          alt="Ultimate Cosmic Hero"
+          className="w-normal h-50 object-cover brightness-50"
+        />
+        <div className="absolute inset-0 flex flex-col justify-center items-center text-center text-blue px-6">
+          <h1 className="text-5xl font-extrabold mb-4 drop-shadow-2xl animate-pulse">
+            Welcome to the Ultimate Cosmic AI Hub
+          </h1>
+          <p className="text-xl mb-6 drop-shadow-md">
+            Explore ultra-futuristic AI, cyber tech, and interactive glowing innovations.
+          </p>
+          <button className="bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-400 text-white font-semibold px-6 py-3 rounded-lg shadow-lg hover:shadow-2xl transition duration-500 animate-pulse">
+            Explore the Galaxy
+          </button>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      </div>
+
+      {/* Features Section */}
+      <div id="features" className="max-w-6xl mx-auto px-6 py-16 text-center relative">
+        <h2 className="text-4xl font-extrabold text-white mb-10">Our Cosmic Focus</h2>
+        <div className="grid md:grid-cols-3 gap-8">
+          {[
+            { title: "Artificial Intelligence", desc: "Innovative AI models and cosmic solutions shaping the future.", color: "text-pink-400" },
+            { title: "Cyber Technology", desc: "Next-gen cybersecurity and interactive galactic networks.", color: "text-yellow-400" },
+            { title: "Futuristic Innovations", desc: "Interactive projects and cosmic AI experiences.", color: "text-cyan-400" }
+          ].map((item, i) => (
+            <div
+              key={i}
+              className="p-6 bg-gray-800 rounded-2xl shadow-xl hover:shadow-2xl border border-cyan-400 transition duration-500 hover:scale-105 transform rotate-3 relative"
+            >
+              {/* Orbiting Particles */}
+              {Array.from({ length: 5 }).map((_, j) => (
+                <div
+                  key={j}
+                  className="absolute w-2 h-2 bg-white rounded-full opacity-50 animate-spin-slow"
+                  style={{
+                    top: `${Math.random() * 100}%`,
+                    left: `${Math.random() * 100}%`,
+                  }}
+                />
+              ))}
+              <h3 className={`text-2xl font-semibold mb-2 ${item.color}`}>{item.title}</h3>
+              <p className="text-gray-300">{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Projects Section */}
+      <div id="projects" className="bg-gradient-to-r from-gray-900 via-gray-800 to-black py-16 relative">
+        <div className="max-w-6xl mx-auto px-6 text-center">
+          <h2 className="text-4xl font-extrabold text-white mb-10">Interactive Cosmic Projects</h2>
+          <div className="grid md:grid-cols-3 gap-8">
+            {["AI Robotics", "Cyber Networks", "Futuristic Demos"].map((title, i) => (
+              <div key={i} className="p-4 bg-gray-700 rounded-xl shadow-xl hover:shadow-2xl transition duration-500 transform hover:rotate-6 hover:scale-105 animate-pulse relative">
+                <img
+                  src={`https://source.unsplash.com/300x200/?technology,ai,${i}`}
+                  alt={title}
+                  className="rounded mb-2 w-full"
+                />
+                {/* Orbiting Particles */}
+                {Array.from({ length: 4 }).map((_, j) => (
+                  <div
+                    key={j}
+                    className="absolute w-2 h-2 bg-cyan-400 rounded-full opacity-50 animate-spin-slow"
+                    style={{
+                      top: `${Math.random() * 100}%`,
+                      left: `${Math.random() * 100}%`,
+                    }}
+                  />
+                ))}
+                <h4 className="font-semibold text-lg text-pink-400">{title}</h4>
+                <p className="text-gray-300">Interactive AI & cyber projects in a cosmic theme.</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Contact Section */}
+      <div id="contact" className="max-w-6xl mx-auto px-6 py-16 text-center relative">
+        <h2 className="text-4xl font-extrabold text-white mb-6">Connect with Us</h2>
+        <p className="text-gray-300 mb-6">
+          Reach out for cosmic AI & cyber collaborations or futuristic tech projects!
+        </p>
+        <button className="bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-400 text-white font-semibold px-6 py-3 rounded-lg shadow-lg hover:shadow-2xl transition duration-500 animate-pulse">
+          Contact the Galaxy
+        </button>
+      </div>
+    </section>
   );
 }
